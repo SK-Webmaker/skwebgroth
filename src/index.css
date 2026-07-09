@@ -20,4 +20,18 @@
   .text-balance {
     text-wrap: balance;
   }
+
+  /* Film grain (inline SVG noise) + vignette for the cinematic hero */
+  .grain {
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+    background-size: 180px 180px;
+  }
+
+  .vignette {
+    background: radial-gradient(
+      ellipse 120% 90% at 50% 40%,
+      transparent 55%,
+      rgba(0, 0, 0, 0.55) 100%
+    );
+  }
 }
