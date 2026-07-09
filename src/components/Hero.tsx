@@ -20,7 +20,12 @@ export default function Hero() {
   });
   const contentY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -90]);
   const contentOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.15]);
+  // Scroll-linked 3D: the scene tips back in perspective, recedes and fades
+  // as it leaves the viewport — like a camera pulling away from it.
   const sceneY = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : -160]);
+  const sceneRotateX = useTransform(scrollYProgress, [0, 1], [0, reduceMotion ? 0 : 32]);
+  const sceneScale = useTransform(scrollYProgress, [0, 1], [1, reduceMotion ? 1 : 0.9]);
+  const sceneOpacity = useTransform(scrollYProgress, [0, 0.9], [1, 0.15]);
 
   return (
     <section
@@ -103,7 +108,13 @@ export default function Hero() {
           initial={{ opacity: 0, y: 32 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut", delay: 0.3 }}
-          style={{ y: sceneY }}
+          style={{
+            y: sceneY,
+            rotateX: sceneRotateX,
+            scale: sceneScale,
+            opacity: sceneOpacity,
+            transformPerspective: 1100,
+          }}
           className="hidden sm:block"
         >
           <HeroScene />
